@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+}
+
+.hero{
+    text-align:center;
+    padding:80px 20px;
+}
+
+.hero h1{
+    font-size:4rem;
+    color:white;
+    text-shadow:0 4px 15px rgba(0,0,0,.2);
+    animation:zoom 2s infinite alternate;
+}
+
+.hero p{
+    color:white;
+    font-size:1.3rem;
+    margin-top:10px;
+}
+
+@keyframes zoom{
+    from{transform:scale(1);}
+    to{transform:scale(1.08);}
+}
+
+.photo-box{
+    width:280px;
+    height:280px;
+    margin:40px auto;
+    border-radius:50%;
+    overflow:hidden;
+    border:8px solid white;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.photo-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.message{
+    max-width:700px;
+    margin:30px auto;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.message h2{
+    color:#ff4081;
+    margin-bottom:15px;
+}
+
+.message p{
+    color:#555;
+    line-height:1.8;
+    font-size:18px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:14px 30px;
+    background:#ff4081;
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    background:#e91e63;
+}
+
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    width:80px;
+    animation:float 12s infinite linear;
+}
+
+.balloon:nth-child(1){
+    left:10%;
+    animation-duration:10s;
+}
+.balloon:nth-child(2){
+    left:30%;
+    animation-duration:13s;
+}
+.balloon:nth-child(3){
+    left:50%;
+    animation-duration:11s;
+}
+.balloon:nth-child(4){
+    left:70%;
+    animation-duration:15s;
+}
+.balloon:nth-child(5){
+    left:90%;
+    animation-duration:12s;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+footer{
+    text-align:center;
+    color:white;
+    padding:40px 20px;
+    font-size:18px;
+}
+
+/* Confetti */
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:-10px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+@media(max-width:768px){
+.hero h1{
+    font-size:2.5rem;
+}
+.photo-box{
+    width:220px;
+    height:220px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>🎂 Happy Birthday 🎉</h1>
+    <p>Wishing You a Day Filled with Love, Joy & Happiness</p>
+
+    <div class="photo-box">
+        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=800"
+        alt="Birthday Photo">
+    </div>
+
+    <div class="message">
+        <h2>Special Birthday Wishes 💖</h2>
+
+        <p>
+            Happy Birthday! 🎂✨<br><br>
+            May your special day be filled with happiness,
+            laughter, love, and unforgettable memories.
+            May all your dreams come true and every year
+            bring you more success, health, and joy.
+            Enjoy your wonderful day and celebrate every moment!
+            🎉🥳🎁🎈
+        </p>
+
+        <a href="#" class="btn">Celebrate 🎊</a>
+    </div>
+</div>
+
+<!-- Balloons -->
+<img class="balloon" src="https://cdn-icons-png.flaticon.com/512/3468/3468375.png">
+<img class="balloon" src="https://cdn-icons-png.flaticon.com/512/3468/3468375.png">
+<img class="balloon" src="https://cdn-icons-png.flaticon.com/512/3468/3468375.png">
+<img class="balloon" src="https://cdn-icons-png.flaticon.com/512/3468/3468375.png">
+<img class="balloon" src="https://cdn-icons-png.flaticon.com/512/3468/3468375.png">
+
+<footer>
+    Made with ❤️ for a Special Birthday
+</footer>
+
+<script>
+// Confetti Generator
+for(let i=0;i<120;i++){
+    let confetti=document.createElement("div");
+    confetti.classList.add("confetti");
+
+    confetti.style.left=Math.random()*100+"vw";
+    confetti.style.background=
+    `hsl(${Math.random()*360},100%,50%)`;
+
+    confetti.style.animationDuration=
+    (Math.random()*5+5)+"s";
+
+    confetti.style.opacity=Math.random();
+
+    document.body.appendChild(confetti);
+}
+</script>
+
+</body>
+</html>
